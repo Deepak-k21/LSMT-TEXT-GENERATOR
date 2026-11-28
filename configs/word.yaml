@@ -1,0 +1,18 @@
+# Word-level config: faster to train, more fluent words, smaller effective context.
+data_path: data/sample.txt
+tokenizer: word
+lowercase: true
+min_freq: 2
+seq_len: 30
+embedding_dim: 256
+hidden_dim: 256
+num_layers: 2
+dropout: 0.3
+tie_weights: true
+batch_size: 64
+epochs: 15
+learning_rate: 0.002
+stride: 2
+output_dir: checkpoints/word
+sample_prompt: "the king"
+sample_length: 60
