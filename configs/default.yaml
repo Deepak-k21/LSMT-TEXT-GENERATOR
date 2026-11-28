@@ -1,0 +1,18 @@
+# Balanced character-level config. ~1.3M params; a few minutes per epoch on CPU.
+data_path: data/sample.txt
+tokenizer: char
+seq_len: 100
+val_split: 0.1
+embedding_dim: 128
+hidden_dim: 256
+num_layers: 2
+dropout: 0.2
+batch_size: 64
+epochs: 20
+learning_rate: 0.002
+grad_clip: 1.0
+patience: 5
+stride: 3
+output_dir: checkpoints
+sample_prompt: "ROMEO:"
+sample_length: 200

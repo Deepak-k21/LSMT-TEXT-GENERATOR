@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lstm-textgen"
+version = "1.0.0"
+description = "Train an LSTM language model on any text corpus and generate new text with temperature, top-k and top-p sampling."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Deepak K" }]
+license = { text = "MIT" }
+dependencies = [
+  "torch>=2.1",
+  "numpy>=1.24",
+  "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+serve = ["fastapi>=0.110", "uvicorn>=0.27"]
+dev = ["pytest>=8", "httpx>=0.27", "ruff>=0.5", "fastapi>=0.110", "uvicorn>=0.27"]
+
+[project.scripts]
+lstm-textgen = "lstm_textgen.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"

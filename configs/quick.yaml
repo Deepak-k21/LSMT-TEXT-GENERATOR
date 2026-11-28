@@ -1,0 +1,16 @@
+# Tiny smoke-test config: trains in well under a minute on CPU.
+data_path: data/sample.txt
+tokenizer: char
+seq_len: 64
+embedding_dim: 64
+hidden_dim: 128
+num_layers: 1
+dropout: 0.1
+batch_size: 128
+epochs: 3
+learning_rate: 0.003
+stride: 8
+max_steps_per_epoch: 60
+output_dir: checkpoints/quick
+sample_prompt: "First Citizen:"
+sample_length: 120
